@@ -1,0 +1,32 @@
+### Exemplos para a extensão REST Client do VS Code (ou adapte para curl/Insomnia)
+@base = http://localhost:8080
+
+### Cadastrar bolsista
+POST {{base}}/api/bolsistas
+Content-Type: application/json
+
+{
+  "nome": "Maria das Graças",
+  "cpf": "296.749.430-56",
+  "email": "maria@exemplo.org",
+  "programa": "Extensão Rural",
+  "lotacao": "Monteiro",
+  "valorMensal": 2500.00,
+  "dataInicio": "2026-11-16",
+  "dataFim": "2027-11-15"
+}
+
+### Listar ativos de João Pessoa
+GET {{base}}/api/bolsistas?status=ATIVO&lotacao=João Pessoa&page=0&size=20
+
+### Suspender
+PATCH {{base}}/api/bolsistas/1/status
+Content-Type: application/json
+
+{ "status": "SUSPENSO" }
+
+### Gerar folha de novembro/2026 (pode repetir sem duplicar)
+POST {{base}}/api/folhas/2026-11
+
+### Consultar folha com totais por lotação
+GET {{base}}/api/folhas/2026-11
